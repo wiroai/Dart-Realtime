@@ -1,14 +1,15 @@
 import 'package:wiro_realtime/core/models/model_definition.dart';
 
-/// Model parameter table from Wiro MCP `get_model_schema` on 2026-08-21.
+/// Model parameter table from Wiro MCP `get_model_schema`: the conversation
+/// model on 2026-12-13, the others on 2026-08-21.
 ///
 /// `openbmb/voxcpm2` defaults for `cfgValue` and `inferenceSteps` come from
 /// the live model page; MCP schema listed the fields without defaults.
 abstract final class WiroModelCatalog {
-  static const ModelDefinition gptRealtimeMini = ModelDefinition(
+  static const ModelDefinition gptRealtime21Mini = ModelDefinition(
     owner: 'openai',
-    slug: 'gpt-realtime-mini',
-    displayName: 'GPT Realtime Mini',
+    slug: 'gpt-realtime-2-1-mini',
+    displayName: 'GPT Realtime 2.1 Mini',
     direction: RealtimeDirection.speechToSpeech,
     fields: [
       ModelFieldDefinition(
@@ -44,16 +45,30 @@ abstract final class WiroModelCatalog {
         includeInFirstPass: true,
       ),
       ModelFieldDefinition(
+        id: 'reasoning',
+        label: 'Reasoning effort',
+        kind: ModelFieldKind.select,
+        isRequired: false,
+        includeInFirstPass: true,
+        defaultValue: 'low',
+        options: [
+          ModelFieldOption(value: 'none'),
+          ModelFieldOption(value: 'low'),
+          ModelFieldOption(value: 'medium'),
+          ModelFieldOption(value: 'high'),
+        ],
+      ),
+      // Only the transcribers the model offers with no shutdown date.
+      ModelFieldDefinition(
         id: 'transcription_model',
         label: 'Transcription model',
         kind: ModelFieldKind.select,
         isRequired: false,
         includeInFirstPass: true,
-        defaultValue: 'gpt-4o-mini-transcribe',
+        defaultValue: 'gpt-live-transcribe',
         options: [
-          ModelFieldOption(value: 'gpt-4o-mini-transcribe'),
-          ModelFieldOption(value: 'gpt-4o-transcribe'),
-          ModelFieldOption(value: 'whisper-1'),
+          ModelFieldOption(value: 'gpt-live-transcribe'),
+          ModelFieldOption(value: 'gpt-realtime-whisper'),
         ],
       ),
       ModelFieldDefinition(
@@ -267,7 +282,7 @@ abstract final class WiroModelCatalog {
   );
 
   static const List<ModelDefinition> all = [
-    gptRealtimeMini,
+    gptRealtime21Mini,
     voxtralMiniRealtime,
     mossTtsRealtime,
     voxcpm2,

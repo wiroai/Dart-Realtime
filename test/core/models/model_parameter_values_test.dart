@@ -17,7 +17,7 @@ void main() {
 
   test('uses noise-resistant conversation defaults', () {
     final parameters = ModelParameterValues(
-      WiroModelCatalog.gptRealtimeMini.firstPassFields,
+      WiroModelCatalog.gptRealtime21Mini.firstPassFields,
     );
     addTearDown(parameters.dispose);
 
@@ -29,7 +29,7 @@ void main() {
 
   test('overrides replace catalog defaults and ignore unknown ids', () {
     final parameters = ModelParameterValues(
-      WiroModelCatalog.gptRealtimeMini.firstPassFields,
+      WiroModelCatalog.gptRealtime21Mini.firstPassFields,
       overrides: const {
         'voice': 'cedar',
         'system_instructions': 'You answer support questions.',

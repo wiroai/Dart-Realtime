@@ -24,14 +24,14 @@ void main() {
     final cancellation = WiroRequestCancellation();
 
     final result = await client.runModel(
-      model: WiroModelCatalog.gptRealtimeMini,
+      model: WiroModelCatalog.gptRealtime21Mini,
       parameters: const {'voice': 'alloy'},
       cancellation: cancellation,
     );
 
     expect(result.taskId, '2221');
     expect(result.taskToken, 'task-token');
-    expect(httpClient.path, '/Run/openai/gpt-realtime-mini');
+    expect(httpClient.path, '/Run/openai/gpt-realtime-2-1-mini');
     expect(httpClient.body, {'voice': 'alloy'});
     expect(httpClient.cancellation, same(cancellation));
     expect(httpClient.headers, {'x-api-key': 'api-key'});
@@ -53,7 +53,7 @@ void main() {
 
     await expectLater(
       client.runModel(
-        model: WiroModelCatalog.gptRealtimeMini,
+        model: WiroModelCatalog.gptRealtime21Mini,
         parameters: const {},
       ),
       throwsA(isA<WiroMalformedResponseFailure>()),
@@ -89,7 +89,7 @@ void main() {
 
     try {
       await client.runModel(
-        model: WiroModelCatalog.gptRealtimeMini,
+        model: WiroModelCatalog.gptRealtime21Mini,
         parameters: const {},
       );
       fail('Expected WiroApiFailure.');
@@ -115,7 +115,7 @@ void main() {
 
     await expectLater(
       client.runModel(
-        model: WiroModelCatalog.gptRealtimeMini,
+        model: WiroModelCatalog.gptRealtime21Mini,
         parameters: const {},
       ),
       throwsA(isA<WiroAuthenticationFailure>()),

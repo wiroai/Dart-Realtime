@@ -188,7 +188,7 @@ final class FakeConversationSessionController
   Stream<ConversationSessionSnapshot> get snapshots => _snapshots.stream;
 
   @override
-  ModelDefinition get model => WiroModelCatalog.gptRealtimeMini;
+  ModelDefinition get model => WiroModelCatalog.gptRealtime21Mini;
 
   @override
   late final ModelParameterValues parameters = ModelParameterValues(

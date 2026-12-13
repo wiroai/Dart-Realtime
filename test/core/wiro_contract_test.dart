@@ -8,8 +8,8 @@ void main() {
     expect(WiroEndpoints.restBaseUrl, 'https://api.wiro.ai/v1');
     expect(WiroEndpoints.webSocketUrl, 'wss://socket.wiro.ai/v1');
     expect(
-      WiroEndpoints.runPath(owner: 'openai', model: 'gpt-realtime-mini'),
-      '/Run/openai/gpt-realtime-mini',
+      WiroEndpoints.runPath(owner: 'openai', model: 'gpt-realtime-2-1-mini'),
+      '/Run/openai/gpt-realtime-2-1-mini',
     );
   });
 
@@ -19,16 +19,17 @@ void main() {
     expect(AudioConstants.pcmBytesPerChunk, 960);
   });
 
-  test('catalog field ids match the 2026-08-21 MCP schemas', () {
+  test('catalog field ids match the MCP schemas', () {
     expect(
-      WiroModelCatalog.gptRealtimeMini.modelSlug,
-      'openai/gpt-realtime-mini',
+      WiroModelCatalog.gptRealtime21Mini.modelSlug,
+      'openai/gpt-realtime-2-1-mini',
     );
     expect(
-      WiroModelCatalog.gptRealtimeMini.firstPassFields.map((f) => f.id),
+      WiroModelCatalog.gptRealtime21Mini.firstPassFields.map((f) => f.id),
       [
         'voice',
         'system_instructions',
+        'reasoning',
         'transcription_model',
         'input_audio_format',
         'output_audio_format',
@@ -37,6 +38,16 @@ void main() {
         'turn_detection_threshold',
         'turn_detection_silence_ms',
       ],
+    );
+    final transcription = WiroModelCatalog.gptRealtime21Mini.fields.firstWhere(
+      (field) => field.id == 'transcription_model',
+    );
+    // The model's own default, and only the transcribers it still offers
+    // with no shutdown date.
+    expect(transcription.defaultValue, 'gpt-live-transcribe');
+    expect(
+      transcription.options.map((option) => option.value),
+      ['gpt-live-transcribe', 'gpt-realtime-whisper'],
     );
     expect(
       WiroModelCatalog.voxtralMiniRealtime.firstPassFields.single.id,

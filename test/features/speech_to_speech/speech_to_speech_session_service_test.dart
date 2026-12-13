@@ -911,7 +911,7 @@ void main() {
     final dependencies = ConversationTestDependencies();
     final service = dependencies.createService(
       parameterOverrides: const {
-        'transcription_model': 'whisper-1',
+        'transcription_model': 'gpt-realtime-whisper',
         'turn_detection_threshold': '0.6',
         // The persona and the voice have dedicated config fields, so a
         // stray duplicate here must lose to them.
@@ -924,7 +924,7 @@ void main() {
 
     expect(
       dependencies.apiClient.lastParameters,
-      containsPair('transcription_model', 'whisper-1'),
+      containsPair('transcription_model', 'gpt-realtime-whisper'),
     );
     expect(
       dependencies.apiClient.lastParameters,
