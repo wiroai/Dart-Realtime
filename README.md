@@ -21,7 +21,7 @@ from the microphone, and text-to-speech playback. The `core/` layer
 you can lift it into your own app.
 
 <p align="center">
-  <img src="docs/images/conversation.png" alt="Conversation tab of the Flutter app with the GPT Realtime Mini model, the Marin voice and the session button" width="220">
+  <img src="docs/images/conversation.png" alt="Conversation tab of the Flutter app with the GPT Realtime 2.1 Mini model, the Marin voice and the session button" width="220">
   <img src="docs/images/transcription.png" alt="Transcription tab of the Flutter app showing a live transcript, the input level and a session timer" width="220">
   <img src="docs/images/speech.png" alt="Speech tab of the Flutter app reading a long text prompt aloud with text-to-speech" width="220">
 </p>
@@ -33,7 +33,7 @@ Wiro AI model over one WebSocket protocol:
 
 | Flow | Model | What it does |
 | --- | --- | --- |
-| Conversation | [`openai/gpt-realtime-mini`](https://wiro.ai/models/openai/gpt-realtime-mini) | Full-duplex voice chat with barge-in |
+| Conversation | [`openai/gpt-realtime-2-1-mini`](https://wiro.ai/models/openai/gpt-realtime-2-1-mini) | Full-duplex voice chat with barge-in |
 | Transcription | [`mistralai/voxtral-mini-4b-realtime-2602`](https://wiro.ai/models/mistralai/voxtral-mini-4b-realtime-2602) | Live speech-to-text as you talk |
 | Speech | [`openmoss/moss-tts-realtime`](https://wiro.ai/models/openmoss/moss-tts-realtime) or [`openbmb/voxcpm2`](https://wiro.ai/models/openbmb/voxcpm2) | Streaming text-to-speech playback |
 

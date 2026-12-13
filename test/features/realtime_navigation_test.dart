@@ -28,7 +28,7 @@ void main() {
     );
 
     expect(find.text('Conversation'), findsWidgets);
-    expect(find.text('GPT Realtime Mini'), findsOneWidget);
+    expect(find.text('GPT Realtime 2.1 Mini'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey<String>('nav-transcription')));
     await tester.pumpAndSettle();

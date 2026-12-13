@@ -75,7 +75,7 @@ void main() {
 
     await pumpStage(tester, harness.viewModel);
 
-    expect(find.text('GPT Realtime Mini'), findsOneWidget);
+    expect(find.text('GPT Realtime 2.1 Mini'), findsOneWidget);
     expect(find.text('Marin'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('conversation-orb')),
@@ -87,7 +87,7 @@ void main() {
         .widgetList<Text>(find.byType(Text))
         .map((text) => text.data ?? '')
         .toList();
-    expect(rendered, ['GPT Realtime Mini', 'Marin']);
+    expect(rendered, ['GPT Realtime 2.1 Mini', 'Marin']);
   });
 
   testWidgets('the orb itself starts the conversation', (tester) async {
@@ -133,7 +133,7 @@ void main() {
     await tester.pump();
 
     // Same panel, same orb: it grows a ring and one line, not a screen.
-    expect(find.text('GPT Realtime Mini'), findsOneWidget);
+    expect(find.text('GPT Realtime 2.1 Mini'), findsOneWidget);
     expect(
       find.byKey(const ValueKey<String>('conversation-orb')),
       findsOneWidget,

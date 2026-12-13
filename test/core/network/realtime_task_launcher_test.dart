@@ -19,7 +19,7 @@ void main() {
 
   Future<WiroRunResult?> launch({bool wanted = true}) {
     return launcher.launch(
-      model: WiroModelCatalog.gptRealtimeMini,
+      model: WiroModelCatalog.gptRealtime21Mini,
       parameters: const {'sampleRate': 24000},
       isStillWanted: () => wanted,
     );
@@ -33,7 +33,7 @@ void main() {
     expect(apiClient.lastParameters, const {'sampleRate': 24000});
     expect(
       apiClient.lastModel?.modelSlug,
-      WiroModelCatalog.gptRealtimeMini.modelSlug,
+      WiroModelCatalog.gptRealtime21Mini.modelSlug,
     );
   });
 
